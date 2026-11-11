@@ -44,7 +44,7 @@ async function getLiveRooms(): Promise<Room[]> {
         const slug = cat.slug || cat.id?.replace(/-room$/, "").replace(/-suite$/, "") || "deluxe";
         const images = Array.isArray(cat.images) && cat.images.length > 0
           ? cat.images
-          : (cat.image ? [cat.image] : [`/images/rooms/${slug}/main.jpg`, `/images/rooms/${slug}/1.png`]);
+          : (cat.image ? [cat.image] : [`/images/Hotel Reliance New Pic/SingleOccupancy1.jpg`]);
         const occupancy = typeof cat.occupancy === "number" ? cat.occupancy : (parseInt(cat.maxGuests) || 2);
         const bedType = cat.bedType || cat.bedding || "King Bed";
         const size = cat.size || cat.roomArea || "300 sq. ft.";

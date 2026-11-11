@@ -8,12 +8,11 @@ export const roomsData: Room[] = [
     description: "Elegant comfort tailored for solo travelers and business guests with modern amenities in Bokaro.",
     longDescription: "Our Single Occupancy rooms offer a perfect blend of space, comfort, and luxury. Designed with modern aesthetics, these rooms feature premium bedding, a fully equipped workstation, high-speed Wi-Fi, air conditioning, and 24/7 in-room dining service.",
     images: [
-      "/images/rooms/deluxe/main.jpg",
-      "/images/rooms/deluxe/room.jpg",
-      "/images/rooms/deluxe/1.png",
-      "/images/rooms/deluxe/2.png",
-      "/images/rooms/deluxe/3.png",
-      "/images/rooms/deluxe/4.png"
+      "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
+      "/images/Hotel Reliance New Pic/SingleOccupancy2.jpg",
+      "/images/Hotel Reliance New Pic/SingleOccupancy3.jpg",
+      "/images/Hotel Reliance New Pic/Washroom1.jpg",
+      "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
       "King / Queen Bed",
@@ -41,12 +40,10 @@ export const roomsData: Room[] = [
     description: "Spacious layout with enhanced services and executive desk for couples and premium guests.",
     longDescription: "The Double Occupancy room is meticulously designed for couples and business executives who demand extra comfort and utility. Featuring a dedicated seating area, a large executive desk, premier toiletries, smart TV, and 24/7 room service.",
     images: [
-      "/images/rooms/executive/main.jpg",
-      "/images/rooms/executive/room.jpg",
-      "/images/rooms/executive/1.png",
-      "/images/rooms/executive/2.png",
-      "/images/rooms/executive/3.png",
-      "/images/rooms/executive/4.png"
+      "/images/rooms/double/2.jpg",
+      "/images/rooms/double/1.jpg",
+      "/images/Hotel Reliance New Pic/Washroom1.jpg",
+      "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
       "King Size Bed",
@@ -74,13 +71,11 @@ export const roomsData: Room[] = [
     description: "Spacious multi-bed setup and kid-friendly amenities designed for families visiting Bokaro.",
     longDescription: "Crafted specifically for families and groups, our Family Room provides comfortable multi-bed accommodation, dining space, modern entertainment, children's welcome packs, and generous storage for effortless extended stays.",
     images: [
-      "/images/rooms/family/main.jpg",
-      "/images/rooms/family/room.jpg",
-      "/images/rooms/family/1.png",
-      "/images/rooms/family/2.png",
-      "/images/rooms/premium/1.png",
-      "/images/rooms/premium/2.png",
-      "/images/rooms/premium/3.png"
+      "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
+      "/images/Hotel Reliance New Pic/FamilyRoom2.jpg",
+      "/images/Hotel Reliance New Pic/FamliyRoom3.jpg",
+      "/images/Hotel Reliance New Pic/Washroom1.jpg",
+      "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
       "Two King / Queen Beds",

@@ -121,8 +121,11 @@ async function main() {
       bedType: "King / Queen Bed",
       roomSizeSqFt: 280,
       images: [
-        "/images/rooms/deluxe/main.jpg",
-        "/images/rooms/deluxe/room.jpg"
+        "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
+        "/images/Hotel Reliance New Pic/SingleOccupancy2.jpg",
+        "/images/Hotel Reliance New Pic/SingleOccupancy3.jpg",
+        "/images/Hotel Reliance New Pic/Washroom1.jpg",
+        "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
         "King / Queen Bed",
@@ -152,8 +155,10 @@ async function main() {
       bedType: "King Bed",
       roomSizeSqFt: 350,
       images: [
-        "/images/rooms/executive/main.jpg",
-        "/images/rooms/executive/room.jpg"
+        "/images/rooms/double/2.jpg",
+        "/images/rooms/double/1.jpg",
+        "/images/Hotel Reliance New Pic/Washroom1.jpg",
+        "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
         "King Size Bed",
@@ -183,8 +188,11 @@ async function main() {
       bedType: "2 King Beds",
       roomSizeSqFt: 550,
       images: [
-        "/images/rooms/family/main.jpg",
-        "/images/rooms/family/room.jpg"
+        "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
+        "/images/Hotel Reliance New Pic/FamilyRoom2.jpg",
+        "/images/Hotel Reliance New Pic/FamliyRoom3.jpg",
+        "/images/Hotel Reliance New Pic/Washroom1.jpg",
+        "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
         "Two King Master Bedrooms",

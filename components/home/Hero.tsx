@@ -47,6 +47,7 @@ export function Hero() {
     video.setAttribute("webkit-playsinline", "true");
     video.setAttribute("autoplay", "true");
     video.setAttribute("loop", "true");
+    video.load();
 
     const attemptPlay = () => {
       const playPromise = video.play();
@@ -92,8 +93,9 @@ export function Hero() {
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
         <video
+          key="/videos/HeroVideo.mp4?v=2"
           ref={videoRef}
-          src="/videos/hero-hd.mp4"
+          src="/videos/HeroVideo.mp4?v=2"
           poster="/images/hotel/building-dusk.png"
           autoPlay
           loop
@@ -104,9 +106,13 @@ export function Hero() {
           disablePictureInPicture
           controls={false}
           className="w-full h-full object-cover pointer-events-none transform-gpu will-change-transform"
-          style={{ filter: "contrast(1.05) saturate(1.08) brightness(0.98)" }}
-        />
+        >
+          <source src="/videos/HeroVideo.mp4?v=2" type="video/mp4" />
+        </video>
       </div>
+
+      {/* Light black overlay across the entire hero video */}
+      <div className="absolute inset-0 z-10 bg-black/40 pointer-events-none" />
 
       {/* Cinematic gradient overlays - balanced for crystal clear clarity & legible text */}
       <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/40 via-transparent to-black/75 pointer-events-none" />
@@ -139,17 +145,17 @@ export function Hero() {
               className="flex flex-col items-center text-center w-full"
             >
               {/* Tagline */}
-              <p className="text-xs sm:text-base md:text-lg font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/60 mb-2 sm:mb-3 font-sans">
+              <p className="text-xs sm:text-base md:text-lg font-medium tracking-[0.2em] sm:tracking-[0.3em] uppercase text-[#D8B875] mb-2 sm:mb-3 font-sans drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                 {slide.tagline}
               </p>
 
               {/* Main headline */}
-              <h1 className="text-5xl xs:text-6xl sm:text-[100px] md:text-[130px] lg:text-[160px] font-serif font-bold leading-none tracking-[-0.02em] text-white break-words">
+              <h1 className="text-5xl xs:text-6xl sm:text-[100px] md:text-[130px] lg:text-[160px] font-serif font-bold leading-none tracking-[-0.02em] bg-gradient-to-b from-[#FFF2D4] via-[#D8B875] to-[#B38734] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] break-words">
                 {slide.headline}
               </h1>
 
               {/* Subtitle */}
-              <p className="text-xs sm:text-sm md:text-base text-white/55 tracking-[0.12em] sm:tracking-[0.15em] uppercase mt-4 sm:mt-5 font-sans font-light max-w-md px-2">
+              <p className="text-xs sm:text-sm md:text-base text-[#E5C78A] tracking-[0.12em] sm:tracking-[0.15em] uppercase mt-4 sm:mt-5 font-sans font-medium max-w-md px-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                 {slide.sub}
               </p>
             </motion.div>

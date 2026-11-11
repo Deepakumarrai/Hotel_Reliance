@@ -4,8 +4,8 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import { Room } from "@/types/room";
 import { roomsData, resolveRoomSlug } from "@/data/rooms";
 
-const STORAGE_KEY = "hr_room_categories_v2";
-const STORAGE_TS_KEY = "hr_room_categories_v2_ts";
+const STORAGE_KEY = "hr_room_categories_v4";
+const STORAGE_TS_KEY = "hr_room_categories_v4_ts";
 /** Cache TTL in ms — after 5 minutes, always re-fetch from the backend */
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -13,13 +13,13 @@ const CACHE_TTL_MS = 5 * 60 * 1000;
  * Format raw API category into standard Room type
  */
 export function formatCategoryToRoom(cat: any): Room {
-  const slug = cat.slug || cat.id?.replace(/-room$/, "").replace(/-suite$/, "") || "deluxe";
+  const slug = cat.slug || cat.id?.replace(/-room$/, "").replace(/-suite$/, "") || "single";
   const images =
     Array.isArray(cat.images) && cat.images.length > 0
       ? cat.images
       : cat.image
       ? [cat.image]
-      : [`/images/rooms/${slug}/main.jpg`, `/images/rooms/${slug}/1.png`];
+      : [`/images/Hotel Reliance New Pic/SingleOccupancy1.jpg`];
   const occupancy =
     typeof cat.occupancy === "number" ? cat.occupancy : parseInt(cat.maxGuests) || 2;
   const bedType = cat.bedType || cat.bedding || "King Bed";
