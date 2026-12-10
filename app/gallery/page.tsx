@@ -54,7 +54,7 @@ export default function GalleryPage() {
         title="Local Attractions"
         titleAccent="Gallery."
         subtitle="Explore the scenic landscapes, sacred heritage, wildlife reserves, and monumental landmarks of Bokaro Steel City and its surroundings."
-        image="/images/places/city-park-sunset.png"
+        image="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
         imageAlt="Bokaro Local Attractions Photo Gallery"
         height="md"
         imagePosition="center 35%"

@@ -2,11 +2,11 @@ import { Room } from "@/types/room";
 
 export const roomsData: Room[] = [
   {
-    id: "single-occupancy",
-    slug: "single",
-    name: "Single Occupancy",
-    description: "Elegant comfort tailored for solo travelers and business guests with modern amenities in Bokaro.",
-    longDescription: "Our Single Occupancy rooms offer a perfect blend of space, comfort, and luxury. Designed with modern aesthetics, these rooms feature premium bedding, a fully equipped workstation, high-speed Wi-Fi, air conditioning, and 24/7 in-room dining service.",
+    id: "deluxe-room",
+    slug: "deluxe-king",
+    name: "Deluxe Room — King Size",
+    description: "Spacious Deluxe Room featuring a plush King Size bed, executive workstation, modern ensuite washroom, and 24/7 room service.",
+    longDescription: "Our Deluxe Room — King Size offers a perfect blend of space, comfort, and elegance. Designed with warm wood accents, it features a plush King Size bed, lounge seating, high-speed Wi-Fi, air conditioning, and a modern ensuite washroom.",
     images: [
       "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
       "/images/Hotel Reliance New Pic/SingleOccupancy2.jpg",
@@ -15,30 +15,30 @@ export const roomsData: Room[] = [
       "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
-      "King / Queen Bed",
+      "King Size Bed",
       "High-Speed Wi-Fi",
       "Air Conditioning",
       "Flat Screen TV",
       "Tea/Coffee Maker",
       "Mini Fridge",
       "24/7 Room Service",
-      "Modern Bathroom",
+      "Modern Washroom",
       "Electronic Safe",
       "Complimentary Bottled Water"
     ],
-    occupancy: 1,
-    bedType: "King / Queen Bed",
-    price: 2499,
+    occupancy: 2,
+    bedType: "King Size Bed",
+    price: 2800,
     featured: true,
     size: "280 sq. ft.",
     view: "City View"
   },
   {
-    id: "double-occupancy",
-    slug: "double",
-    name: "Double Occupancy",
-    description: "Spacious layout with enhanced services and executive desk for couples and premium guests.",
-    longDescription: "The Double Occupancy room is meticulously designed for couples and business executives who demand extra comfort and utility. Featuring a dedicated seating area, a large executive desk, premier toiletries, smart TV, and 24/7 room service.",
+    id: "executive-room",
+    slug: "deluxe-twin",
+    name: "Deluxe Room — Twin Bed",
+    description: "Well-appointed Deluxe Room with two comfortable twin beds, lounge seating, modern ensuite washroom, and high-speed Wi-Fi.",
+    longDescription: "Our Deluxe Room — Twin Bed is thoughtfully designed for corporate colleagues, friends, and travelers who prefer separate beds without compromising on comfort. Includes two plush twin beds, a seating lounge, smart TV, and a modern ensuite washroom.",
     images: [
       "/images/rooms/double/2.jpg",
       "/images/rooms/double/1.jpg",
@@ -46,30 +46,30 @@ export const roomsData: Room[] = [
       "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
-      "King Size Bed",
+      "2 Twin Beds",
       "High-Speed Wi-Fi",
       "Air Conditioning",
       "Smart LED TV",
-      "Executive Work Desk",
+      "Lounge Seating",
       "Tea/Coffee Maker",
       "Mini Fridge",
       "Luxury Toiletries",
       "24/7 Room Service",
-      "Complimentary Breakfast"
+      "Modern Washroom"
     ],
     occupancy: 2,
-    bedType: "King Bed",
-    price: 3499,
+    bedType: "Twin Beds (2 Single Beds)",
+    price: 2800,
     featured: true,
-    size: "350 sq. ft.",
-    view: "Co-operative Colony View"
+    size: "320 sq. ft.",
+    view: "City View"
   },
   {
-    id: "family-room",
-    slug: "family",
-    name: "Family Room",
-    description: "Spacious multi-bed setup and kid-friendly amenities designed for families visiting Bokaro.",
-    longDescription: "Crafted specifically for families and groups, our Family Room provides comfortable multi-bed accommodation, dining space, modern entertainment, children's welcome packs, and generous storage for effortless extended stays.",
+    id: "family-suite",
+    slug: "deluxe-triple",
+    name: "Deluxe Room — Triple Bed",
+    description: "Generously sized Deluxe Room with triple bed accommodation, seating lounge, and modern ensuite washroom.",
+    longDescription: "Crafted for families and small groups, our Deluxe Room — Triple Bed features a comfortable triple-bed layout (King bed + Single bed), dedicated lounge chairs, tea/coffee station, smart TV, and a modern ensuite washroom.",
     images: [
       "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
       "/images/Hotel Reliance New Pic/FamilyRoom2.jpg",
@@ -78,33 +78,33 @@ export const roomsData: Room[] = [
       "/images/Hotel Reliance New Pic/Washroom2.jpg"
     ],
     amenities: [
-      "Two King / Queen Beds",
-      "Dining Table & Lounge Area",
-      "Ensuite Luxury Bathroom",
+      "Triple Bed Setup",
+      "Lounge Seating",
+      "Modern Washroom",
       "High-Speed Wi-Fi",
-      "55-inch 4K Smart TV",
+      "Smart LED TV",
       "Tea/Coffee Maker & Mini Fridge",
       "24/7 Room Service",
-      "Complimentary Buffet Breakfast"
+      "Air Conditioning"
     ],
-    occupancy: 4,
-    bedType: "2 King Beds",
-    price: 4999,
+    occupancy: 3,
+    bedType: "Triple Bed (1 King + 1 Single)",
+    price: 3360,
     featured: true,
-    size: "550 sq. ft.",
-    view: "Garden & City View"
+    size: "420 sq. ft.",
+    view: "City View"
   }
 ];
 
 /**
  * Backwards compatibility helper to resolve legacy or alternative slugs
- * to canonical room categories (single, double, family).
+ * to canonical Deluxe room categories (deluxe-king, deluxe-twin, deluxe-triple).
  */
 export function resolveRoomSlug(slugOrId?: string): string {
-  if (!slugOrId) return "single";
+  if (!slugOrId) return "deluxe-king";
   const s = slugOrId.toLowerCase().trim();
-  if (s === "single" || s === "single-room" || s === "single-occupancy" || s === "deluxe" || s === "deluxe-room") return "single";
-  if (s === "double" || s === "double-room" || s === "double-occupancy" || s === "executive" || s === "executive-room") return "double";
-  if (s === "family" || s === "family-room" || s === "family-suite" || s === "triple" || s === "triple-room" || s === "premium" || s === "premium-room" || s === "premium-suite") return "family";
+  if (s === "deluxe-king" || s === "king" || s === "single" || s === "single-room" || s === "single-occupancy" || s === "deluxe" || s === "deluxe-room") return "deluxe-king";
+  if (s === "deluxe-twin" || s === "twin" || s === "double" || s === "double-room" || s === "double-occupancy" || s === "executive" || s === "executive-room") return "deluxe-twin";
+  if (s === "deluxe-triple" || s === "triple" || s === "triple-room" || s === "family" || s === "family-room" || s === "family-suite" || s === "premium" || s === "premium-room" || s === "premium-suite") return "deluxe-triple";
   return s;
 }

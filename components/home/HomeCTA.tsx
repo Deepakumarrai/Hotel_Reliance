@@ -12,7 +12,7 @@ export function HomeCTA() {
       {/* Background image */}
       <div className="relative w-full h-[420px] sm:h-[560px] md:h-[680px]">
         <Image
-          src="/images/hotel/home-banner.png"
+          src="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
           alt="Hotel Reliance — Luxury Hospitality in Bokaro Steel City"
           fill
           priority

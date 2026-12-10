@@ -96,7 +96,7 @@ export function Hero() {
           key="/videos/HeroVideo.mp4?v=2"
           ref={videoRef}
           src="/videos/HeroVideo.mp4?v=2"
-          poster="/images/hotel/building-dusk.png"
+          poster="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
           autoPlay
           loop
           muted

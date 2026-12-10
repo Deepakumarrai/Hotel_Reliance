@@ -102,7 +102,7 @@ function SignUpContent() {
           <div className="lg:col-span-4 relative overflow-hidden min-h-[180px] lg:min-h-[680px] flex flex-col justify-between p-8 lg:p-10">
             <div className="absolute inset-0 z-0">
               <Image
-                src="/images/gallery/hotel-ext.jpg"
+                src="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
                 alt="Hotel Reliance"
                 fill
                 className="object-cover"

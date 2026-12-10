@@ -8,7 +8,7 @@ export const offersData: Offer[] = [
     discountCode: "WEEKENDSPL",
     discountValue: "Free Breakfast + Upgrade",
     expiryDate: "Dec 31, 2026",
-    image: "/images/offers/image-copy.png",
+    image: "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
     featured: true,
     category: "Staycation",
     inclusions: [
@@ -26,7 +26,7 @@ export const offersData: Offer[] = [
     discountCode: "RELIANCE15",
     discountValue: "15% Special Tariff",
     expiryDate: "Dec 31, 2026",
-    image: "/images/offers/early-bird.jpg",
+    image: "/images/Hotel Reliance New Pic/SingleOccupancy2.jpg",
     featured: true,
     category: "Staycation",
     inclusions: [
@@ -43,7 +43,7 @@ export const offersData: Offer[] = [
     discountCode: "CORPSTAY",
     discountValue: "Special Corporate Tariff",
     expiryDate: "Ongoing 2026",
-    image: "/images/rooms/double-room.png",
+    image: "/images/rooms/double/2.jpg",
     featured: true,
     category: "Corporate",
     inclusions: [
@@ -61,7 +61,7 @@ export const offersData: Offer[] = [
     discountCode: "FAMILYFUN",
     discountValue: "Kids Stay Complimentary",
     expiryDate: "Dec 31, 2026",
-    image: "/images/rooms/family/main.jpg",
+    image: "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
     featured: false,
     category: "Staycation",
     inclusions: [
@@ -78,7 +78,7 @@ export const offersData: Offer[] = [
     discountCode: "WEDDING2026",
     discountValue: "Complimentary Bridal Suite",
     expiryDate: "Dec 31, 2026",
-    image: "/images/banquet/hall-main.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance2.jpg",
     featured: true,
     category: "Wedding & Banquet",
     inclusions: [
@@ -96,7 +96,7 @@ export const offersData: Offer[] = [
     discountCode: "KWALITY10",
     discountValue: "10% Off Dinner Buffet",
     expiryDate: "Dec 31, 2026",
-    image: "/images/restaurant/dining-area.jpg",
+    image: "/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg",
     featured: false,
     category: "Dining",
     inclusions: [

@@ -4,8 +4,8 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import { Room } from "@/types/room";
 import { roomsData, resolveRoomSlug } from "@/data/rooms";
 
-const STORAGE_KEY = "hr_room_categories_v4";
-const STORAGE_TS_KEY = "hr_room_categories_v4_ts";
+const STORAGE_KEY = "hr_room_categories_v5";
+const STORAGE_TS_KEY = "hr_room_categories_v5_ts";
 /** Cache TTL in ms — after 5 minutes, always re-fetch from the backend */
 const CACHE_TTL_MS = 5 * 60 * 1000;
 

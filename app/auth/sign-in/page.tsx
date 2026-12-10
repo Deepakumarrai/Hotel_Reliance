@@ -87,7 +87,7 @@ function SignInContent() {
             {/* Background image */}
             <div className="absolute inset-0 z-0">
               <Image
-                src="/images/gallery/hotel-lobby.jpg"
+                src="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
                 alt="Hotel Reliance"
                 fill
                 className="object-cover"

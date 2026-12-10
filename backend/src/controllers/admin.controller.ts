@@ -1099,6 +1099,21 @@ export async function updatePricing(req: Request, res: Response): Promise<void> 
       data: { pricePerNight: Number(prices.base) }
     });
 
+    // Also keep CMS room_categories price in sync if present
+    const cms = await prisma.cmsContent.findUnique({ where: { id: "room_categories" } });
+    if (cms?.data && typeof cms.data === "object" && Array.isArray((cms.data as any).categories)) {
+      const updatedCategories = (cms.data as any).categories.map((cat: any) =>
+        cat.slug === roomSlug || cat.id === roomSlug
+          ? { ...cat, price: Number(prices.base) }
+          : cat
+      );
+      await prisma.cmsContent.update({
+        where: { id: "room_categories" },
+        data: { data: { categories: updatedCategories } }
+      });
+      cacheInvalidate("admin:cms:room_categories");
+    }
+
     await recordAuditLog(
       adminUser,
       "UPDATE_PRICING",

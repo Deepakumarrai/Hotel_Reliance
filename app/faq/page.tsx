@@ -76,7 +76,7 @@ export default function FAQPage() {
         title="Frequently Asked"
         titleAccent="Questions."
         subtitle="Find immediate clarity on reservations, bespoke amenities, banquet hosting, Kwality dining, and guest policies at Hotel Reliance."
-        image="/images/amenities/image.png"
+        image="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
         imageAlt="Hotel Reliance Frequently Asked Questions"
         height="md"
         imagePosition="center 20%"

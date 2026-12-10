@@ -23,7 +23,7 @@ const exclusivelyData: ExclusivelyItem[] = [
     sideLabel: "RELIANCE HOLIDAYS",
     title: "NEW BEGINNINGS",
     description: "Enjoy exclusive savings on breakfast-inclusive stays and celebrate new beginnings with us.",
-    image: "/images/exclusively/new-beginnings.jpg",
+    image: "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
     link: "/rooms"
   },
   {
@@ -31,7 +31,7 @@ const exclusivelyData: ExclusivelyItem[] = [
     sideLabel: "KWALITY EPICURE",
     title: "EPICURE",
     description: "A world of benefits designed to indulge with member-only savings, unique vouchers, exclusive benefits and more.",
-    image: "/images/exclusively/epicure.jpg",
+    image: "/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg",
     link: "/restaurant"
   },
   {
@@ -39,7 +39,7 @@ const exclusivelyData: ExclusivelyItem[] = [
     sideLabel: "GIFTING",
     title: "GIFTING",
     description: "Delight your loved ones with unique Hotel Reliance experiences ranging across hotels, restaurants and more.",
-    image: "/images/exclusively/gifting.jpg",
+    image: "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
     link: "/offers"
   },
   {
@@ -47,7 +47,7 @@ const exclusivelyData: ExclusivelyItem[] = [
     sideLabel: "TIMELESS WEDDINGS",
     title: "TIMELESS WEDDINGS",
     description: "Let your special day transcend into an unforgettable celebration at our iconic destinations, enveloped in our legendary hospitality.",
-    image: "/images/exclusively/weddings.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance1.jpg",
     link: "/banquet#lawn"
   },
   {
@@ -55,7 +55,7 @@ const exclusivelyData: ExclusivelyItem[] = [
     sideLabel: "OFFERS & PROMOTIONS",
     title: "EXECUTIVE SUITES",
     description: "Indulge in spacious residential suites with bespoke business perks, complimentary high-speed Wi-Fi and executive boardroom privileges.",
-    image: "/images/banquet/meetings-boardroom.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance2.jpg",
     link: "/rooms"
   }
 ];

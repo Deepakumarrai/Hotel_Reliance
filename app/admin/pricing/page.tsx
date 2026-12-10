@@ -22,19 +22,31 @@ interface RoomPriceEntry {
 export default function AdminPricingPage() {
   const { showToast } = useToast();
   const [prices, setPrices] = useState<Record<string, RoomPriceEntry>>({});
+  const [categories, setCategories] = useState<{ key: string; name: string; desc: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [savingAll, setSavingAll] = useState(false);
 
   const fetchPrices = async () => {
     try {
-      const res = await fetch("/api/admin/pricing");
-      const data = await res.json();
-      if (data.prices && Object.keys(data.prices).length > 0) {
-        setPrices(data.prices);
+      const [pricingRes, roomsRes] = await Promise.all([
+        fetch("/api/admin/pricing").then((r) => r.json()).catch(() => ({})),
+        fetch("/api/rooms").then((r) => r.json()).catch(() => ({ data: [] })),
+      ]);
+      if (pricingRes.prices && Object.keys(pricingRes.prices).length > 0) {
+        setPrices(pricingRes.prices);
         if (typeof window !== "undefined") {
-          localStorage.setItem("hr_room_pricing", JSON.stringify(data.prices));
+          localStorage.setItem("hr_room_pricing_v2", JSON.stringify(pricingRes.prices));
         }
+      }
+      if (Array.isArray(roomsRes?.data) && roomsRes.data.length > 0) {
+        setCategories(
+          roomsRes.data.map((r: any) => ({
+            key: r.slug || r.id,
+            name: r.name,
+            desc: r.bedType || r.description || "",
+          }))
+        );
       }
     } catch (err) {
       console.error(err);
@@ -73,7 +85,7 @@ export default function AdminPricingPage() {
         setPrices(data.prices);
         showToast(`Tariff rules for ${roomType.toUpperCase()} saved & synced live!`, "success");
         if (typeof window !== "undefined") {
-          localStorage.setItem("hr_room_pricing", JSON.stringify(data.prices));
+          localStorage.setItem("hr_room_pricing_v2", JSON.stringify(data.prices));
           localStorage.setItem("room_pricing_last_sync", Date.now().toString());
           window.dispatchEvent(new Event("room-pricing-updated"));
           window.dispatchEvent(new Event("storage"));
@@ -103,7 +115,7 @@ export default function AdminPricingPage() {
         setPrices(data.prices);
         showToast("All room tariffs saved & synchronized across website live!", "success");
         if (typeof window !== "undefined") {
-          localStorage.setItem("hr_room_pricing", JSON.stringify(data.prices));
+          localStorage.setItem("hr_room_pricing_v2", JSON.stringify(data.prices));
           localStorage.setItem("room_pricing_last_sync", Date.now().toString());
           window.dispatchEvent(new Event("room-pricing-updated"));
           window.dispatchEvent(new Event("storage"));
@@ -117,12 +129,6 @@ export default function AdminPricingPage() {
       setSavingAll(false);
     }
   };
-
-  const categories = [
-    { key: "deluxe", name: "Single Occupancy", desc: "Base Corporate & Solo Lodging" },
-    { key: "executive", name: "Double Occupancy", desc: "Spacious Double Lodging for Couples & Execs" },
-    { key: "family", name: "Family Room", desc: "Multi-Guest 4-Bed Family Room" },
-  ];
 
   if (loading) {
     return (

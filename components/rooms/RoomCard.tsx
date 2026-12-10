@@ -21,7 +21,7 @@ export function RoomCard({ room }: RoomCardProps) {
   const mainImage =
     (room.images && room.images[0]) ||
     (room as any).image ||
-    "/images/rooms/single/1.png";
+    "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg";
   const bedDisplay = room.bedType
     ? room.bedType.split(" ")[0] || "King"
     : "King";

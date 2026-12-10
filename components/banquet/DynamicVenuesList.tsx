@@ -22,7 +22,7 @@ export function DynamicVenuesList({ initialVenues }: DynamicVenuesListProps) {
               description: v.description || "Bespoke event layout with high-capacity banquet accommodations.",
               capacity: typeof v.capacity === "number" ? `Up to ${v.capacity} Guests` : v.capacity || "350+ Guests",
               size: v.size || (v.capacity > 500 ? "12,000 sq. ft." : "4,200 sq. ft."),
-              image: v.image || "/images/banquet/hall-main.jpg",
+              image: v.image || "/images/Hotel Reliance New Pic/HotelReliance2.jpg",
               amenities: v.amenities || [
                 "AC Climate Control",
                 "Integrated Audio-Visual Setup",

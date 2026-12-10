@@ -37,11 +37,43 @@ interface RoomPageProps {
 
 async function getLiveRooms(): Promise<Room[]> {
   try {
+    const [roomsRes, pricingRes] = await Promise.all([
+      forwardToBackend("/rooms", { method: "GET" }).catch(() => null),
+      forwardToBackend("/admin/pricing", { method: "GET" }).catch(() => null),
+    ]);
+    const liveRooms = roomsRes?.data?.data;
+    const livePrices = pricingRes?.data?.prices || {};
+
+    if (Array.isArray(liveRooms) && liveRooms.length > 0) {
+      return liveRooms.map((r: any) => {
+        const slug = r.slug || r.id;
+        const price = Number(livePrices[slug]?.base) || Number(r.pricePerNight) || 0;
+        const images = Array.isArray(r.images) && r.images.length > 0
+          ? r.images
+          : [`/images/Hotel Reliance New Pic/SingleOccupancy1.jpg`];
+        return {
+          id: r.id,
+          slug,
+          name: r.name,
+          description: r.shortDesc || r.description || "",
+          longDescription: r.description || r.shortDesc || "",
+          images,
+          amenities: Array.isArray(r.amenities) ? r.amenities : [],
+          occupancy: r.capacityAdults || 2,
+          bedType: r.bedType || "King Bed",
+          price,
+          featured: true,
+          size: r.roomSizeSqFt ? `${r.roomSizeSqFt} sq. ft.` : "300 sq. ft.",
+          view: "City View",
+        };
+      });
+    }
+
     const res = await forwardToBackend("/admin/content/room_categories", { method: "GET" });
     const categories = res.data?.content?.categories;
     if (Array.isArray(categories) && categories.length > 0) {
       return categories.map((cat: any) => {
-        const slug = cat.slug || cat.id?.replace(/-room$/, "").replace(/-suite$/, "") || "deluxe";
+        const slug = cat.slug || cat.id?.replace(/-room$/, "").replace(/-suite$/, "") || "deluxe-king";
         const images = Array.isArray(cat.images) && cat.images.length > 0
           ? cat.images
           : (cat.image ? [cat.image] : [`/images/Hotel Reliance New Pic/SingleOccupancy1.jpg`]);
@@ -77,6 +109,9 @@ async function getLiveRooms(): Promise<Room[]> {
 
 export async function generateStaticParams() {
   const defaultSlugs = [
+    { roomSlug: "deluxe-king" },
+    { roomSlug: "deluxe-twin" },
+    { roomSlug: "deluxe-triple" },
     { roomSlug: "deluxe" },
     { roomSlug: "executive" },
     { roomSlug: "premium" },
@@ -102,9 +137,9 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
   const { roomSlug } = await params;
   const normalized = roomSlug.toLowerCase().trim();
   const canonical =
-    normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single-room" || normalized === "single-occupancy" ? "single" :
-    normalized === "executive" || normalized === "executive-room" || normalized === "double-room" || normalized === "double-occupancy" ? "double" :
-    normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family-suite" ? "family" :
+    normalized === "deluxe-king" || normalized === "king" || normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single" || normalized === "single-room" || normalized === "single-occupancy" ? "deluxe-king" :
+    normalized === "deluxe-twin" || normalized === "twin" || normalized === "executive" || normalized === "executive-room" || normalized === "double" || normalized === "double-room" || normalized === "double-occupancy" ? "deluxe-twin" :
+    normalized === "deluxe-triple" || normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family" || normalized === "family-room" || normalized === "family-suite" ? "deluxe-triple" :
     normalized;
 
   const allRooms = await getLiveRooms();
@@ -153,9 +188,9 @@ export default async function RoomDetailPage({ params }: RoomPageProps) {
   const { roomSlug } = await params;
   const normalized = roomSlug.toLowerCase().trim();
   const canonical =
-    normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single-room" || normalized === "single-occupancy" ? "single" :
-    normalized === "executive" || normalized === "executive-room" || normalized === "double-room" || normalized === "double-occupancy" ? "double" :
-    normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family-suite" ? "family" :
+    normalized === "deluxe-king" || normalized === "king" || normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single" || normalized === "single-room" || normalized === "single-occupancy" ? "deluxe-king" :
+    normalized === "deluxe-twin" || normalized === "twin" || normalized === "executive" || normalized === "executive-room" || normalized === "double" || normalized === "double-room" || normalized === "double-occupancy" ? "deluxe-twin" :
+    normalized === "deluxe-triple" || normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family" || normalized === "family-room" || normalized === "family-suite" ? "deluxe-triple" :
     normalized;
 
   const allRooms = await getLiveRooms();

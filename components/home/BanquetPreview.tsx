@@ -41,7 +41,7 @@ export function BanquetPreview() {
             <div className="absolute -inset-4 border-2 border-gold/15 -z-10 translate-x-2 translate-y-2 hidden sm:block" />
             <div className="image-zoom-hover border border-border-custom shadow-xl">
               <Image
-                src="/images/banquet/hall-main.jpg"
+                src="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
                 alt="Hotel Reliance Banquet Hall Event Setup"
                 width={600}
                 height={400}

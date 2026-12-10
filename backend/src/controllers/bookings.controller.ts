@@ -175,9 +175,9 @@ export class BookingsController {
       // 1. Fetch Room from DB with flexible slug & alias resolution
       const norm = String(roomId).toLowerCase().trim();
       const mappedSlug =
-        (norm === "single" || norm === "single-room") ? "deluxe" :
-        (norm === "double" || norm === "double-room") ? "executive" :
-        (norm === "triple" || norm === "triple-room") ? "premium" :
+        (norm === "single" || norm === "single-room" || norm === "single-occupancy" || norm === "deluxe" || norm === "deluxe-room" || norm === "king" || norm === "deluxe-king") ? "deluxe-king" :
+        (norm === "double" || norm === "double-room" || norm === "double-occupancy" || norm === "executive" || norm === "executive-room" || norm === "twin" || norm === "deluxe-twin") ? "deluxe-twin" :
+        (norm === "triple" || norm === "triple-room" || norm === "family" || norm === "family-room" || norm === "family-suite" || norm === "premium" || norm === "premium-suite" || norm === "deluxe-triple") ? "deluxe-triple" :
         norm;
 
       let room = await prisma.room.findFirst({

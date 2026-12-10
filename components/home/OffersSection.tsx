@@ -92,7 +92,7 @@ export function OffersSection() {
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
                     <Image
-                      src={offer.image || "/images/rooms/single.png"}
+                      src={offer.image || "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"}
                       alt={offer.title}
                       fill
                       unoptimized

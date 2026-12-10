@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     description: "Explore Single, Double, and Family Room accommodations in Bokaro Steel City.",
     url: "https://www.hotelreliance.com/rooms",
     type: "website",
-    images: [{ url: "/images/rooms/deluxe/main.jpg", width: 1200, height: 800, alt: "Hotel Reliance Rooms" }],
+    images: [{ url: "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg", width: 1200, height: 800, alt: "Hotel Reliance Rooms" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Luxury Rooms & Accommodations | Hotel Reliance Bokaro",
     description: "Single, Double, and Family Room accommodations in Bokaro Steel City.",
-    images: ["/images/rooms/deluxe/main.jpg"],
+    images: ["/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"],
   },
 };
 
@@ -34,7 +34,7 @@ export default function RoomsPage() {
         title="Rooms"
         titleAccent="& Suites."
         subtitle="Step into curated sanctuaries of comfort — plush bedding, bespoke executive desks, and heartfelt 24/7 hospitality."
-        image="/images/hotel/image copy 3.png"
+        image="/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"
         imageAlt="Hotel Reliance Rooms & Suites"
       />
 

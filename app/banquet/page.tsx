@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     description: "Host magnificent weddings, engagement ceremonies, and business summits at Hotel Reliance, Bokaro Steel City.",
     url: "https://www.hotelreliance.com/banquet",
     type: "website",
-    images: [{ url: "/images/banquet/image.png", width: 1200, height: 800, alt: "Grand AC Banquet Hall at Hotel Reliance Bokaro" }],
+    images: [{ url: "/images/Hotel Reliance New Pic/HotelReliance2.jpg", width: 1200, height: 800, alt: "Grand AC Banquet Hall at Hotel Reliance Bokaro" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "AC Banquet Halls & Wedding Lawns | Hotel Reliance Bokaro",
     description: "Weddings, receptions, and corporate conferences in Bokaro Steel City.",
-    images: ["/images/banquet/image.png"],
+    images: ["/images/Hotel Reliance New Pic/HotelReliance2.jpg"],
   },
 };
 
@@ -43,7 +43,7 @@ const venuesList: Venue[] = [
     description: "Our premium air-conditioned indoor banquet hall offers an elegant layout suitable for wedding ceremonies, ring exchanges, birthday celebrations, and corporate dinners.",
     capacity: "Up to 350 Guests",
     size: "4,200 sq. ft.",
-    image: "/images/banquet/hall-main.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance2.jpg",
     amenities: ["AC Climate Control", "Integrated Audio-Visual Setup", "Configurable Stage Lighting", "In-House Buffet Catering Area", "Dedicated Groom & Bride Makeup Rooms"],
   },
   {
@@ -52,7 +52,7 @@ const venuesList: Venue[] = [
     description: "Configured for professional business conventions. Features high-speed connectivity, boards, and digital projection facilities for boardroom discussions.",
     capacity: "Up to 30 Guests",
     size: "800 sq. ft.",
-    image: "/images/gallery/hotel-lobby.jpg",
+    image: "/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg",
     amenities: ["Digital Projection & LED Screens", "High-Speed Wi-Fi", "Ergonomic Business Seating", "Coffee & Snack Caterings", "Whiteboards & Flipcharts"],
   },
   {
@@ -61,7 +61,7 @@ const venuesList: Venue[] = [
     description: "An expansive open-air manicured garden lawn designed for massive social gatherings, reception parties, and late-evening dinner gatherings under the stars.",
     capacity: "Up to 600 Guests",
     size: "12,000 sq. ft.",
-    image: "/images/banquet/lawn-main.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance1.jpg",
     amenities: ["Beautiful Green Landscaping", "Custom Grand Stage Setups", "Outdoor Barbeque & Bar Counters", "Silent Power Generator Backup", "Security Monitored Entry Gates"],
   },
 ];
@@ -109,7 +109,7 @@ export default function BanquetPage() {
       postalCode: "827001",
       addressCountry: "IN",
     },
-    image: "https://www.hotelreliance.com/images/banquet/hall-main.jpg",
+    image: "https://www.hotelreliance.com/images/Hotel Reliance New Pic/HotelReliance2.jpg",
   };
 
   return (
@@ -121,7 +121,7 @@ export default function BanquetPage() {
         title="Banquets"
         titleAccent="& Events."
         subtitle="From magnificent wedding celebrations to executive corporate conferences — Hotel Reliance crafts timeless gatherings with bespoke hospitality."
-        image="/images/banquet/image.png"
+        image="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
         imageAlt="Hotel Reliance Banquets & Event Celebrations"
       />
 

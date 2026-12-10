@@ -307,7 +307,7 @@ function BookingDetailContent({ params }: { params: Promise<{ id: string }> }) {
                 <div className="flex space-x-4">
                   <div className="w-24 h-24 relative flex-shrink-0 rounded-2xl overflow-hidden border border-stone-200">
                     <Image
-                      src={booking.room?.images?.[0] || booking.roomImage || "/images/rooms/deluxe/main.jpg"}
+                      src={booking.room?.images?.[0] || booking.roomImage || "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"}
                       alt={booking.room?.name || "Room"}
                       fill
                       className="object-cover"

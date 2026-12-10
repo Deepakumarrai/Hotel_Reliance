@@ -126,9 +126,9 @@ function BookingContent() {
       if (roomSlugParam) {
         const normalized = roomSlugParam.toLowerCase().trim();
         const canonical =
-          normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single-room" || normalized === "single-occupancy" ? "single" :
-          normalized === "executive" || normalized === "executive-room" || normalized === "double-room" || normalized === "double-occupancy" ? "double" :
-          normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family-suite" ? "family" :
+          normalized === "deluxe-king" || normalized === "king" || normalized === "deluxe" || normalized === "deluxe-room" || normalized === "single" || normalized === "single-room" || normalized === "single-occupancy" ? "deluxe-king" :
+          normalized === "deluxe-twin" || normalized === "twin" || normalized === "executive" || normalized === "executive-room" || normalized === "double" || normalized === "double-room" || normalized === "double-occupancy" ? "deluxe-twin" :
+          normalized === "deluxe-triple" || normalized === "triple" || normalized === "triple-room" || normalized === "premium" || normalized === "premium-suite" || normalized === "family" || normalized === "family-room" || normalized === "family-suite" ? "deluxe-triple" :
           normalized;
 
         const found =

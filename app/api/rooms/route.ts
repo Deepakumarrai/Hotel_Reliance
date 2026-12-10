@@ -1,111 +1,7 @@
 import { NextResponse } from "next/server";
 import { forwardToBackend } from "@/lib/admin/backendClient";
 
-export const officialCategories = [
-  {
-    id: "single-occupancy",
-    slug: "single",
-    name: "Single Occupancy",
-    badge: "SINGLE OCCUPANCY",
-    price: 2499,
-    image: "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
-    images: [
-      "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
-      "/images/Hotel Reliance New Pic/SingleOccupancy2.jpg",
-      "/images/Hotel Reliance New Pic/SingleOccupancy3.jpg",
-      "/images/Hotel Reliance New Pic/Washroom1.jpg",
-      "/images/Hotel Reliance New Pic/Washroom2.jpg",
-    ],
-    description: "Elegant comfort tailored for solo travelers and business guests with modern amenities in Bokaro.",
-    longDescription: "Our Single Occupancy rooms offer a perfect blend of space, comfort, and luxury. Designed with modern aesthetics, these rooms feature premium bedding, a workstation, high-speed Wi-Fi, air conditioning, and 24/7 in-room dining service.",
-    maxGuests: "1 Guest",
-    occupancy: 1,
-    bedding: "King / Queen Bed",
-    bedType: "King / Queen Bed",
-    roomArea: "280 sq. ft.",
-    size: "280 sq. ft.",
-    view: "City View",
-    amenitiesCount: 6,
-    amenities: [
-      "King / Queen Bed",
-      "High-Speed Wi-Fi",
-      "Air Conditioning",
-      "Flat Screen TV",
-      "Tea/Coffee Maker",
-      "Mini Fridge",
-    ],
-    moreAmenitiesCount: 4,
-  },
-  {
-    id: "double-occupancy",
-    slug: "double",
-    name: "Double Occupancy",
-    badge: "DOUBLE OCCUPANCY",
-    price: 3499,
-    image: "/images/rooms/double/2.jpg",
-    images: [
-      "/images/rooms/double/2.jpg",
-      "/images/rooms/double/1.jpg",
-      "/images/Hotel Reliance New Pic/Washroom1.jpg",
-      "/images/Hotel Reliance New Pic/Washroom2.jpg",
-    ],
-    description: "Spacious layout with enhanced services and executive desk for couples and premium guests.",
-    longDescription: "The Double Occupancy room is meticulously designed for couples and business executives who demand extra comfort and utility. Featuring a dedicated seating area, a large executive desk, premier toiletries, smart LED TV, and 24/7 room service.",
-    maxGuests: "2 Guests",
-    occupancy: 2,
-    bedding: "King Bed",
-    bedType: "King Bed",
-    roomArea: "350 sq. ft.",
-    size: "350 sq. ft.",
-    view: "Co-operative Colony View",
-    amenitiesCount: 6,
-    amenities: [
-      "King Size Bed",
-      "High-Speed Wi-Fi",
-      "Air Conditioning",
-      "Smart LED TV",
-      "Executive Work Desk",
-      "Tea/Coffee Maker",
-    ],
-    moreAmenitiesCount: 4,
-  },
-  {
-    id: "family-room",
-    slug: "family",
-    name: "Family Room",
-    badge: "FAMILY ROOM",
-    price: 4999,
-    image: "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
-    images: [
-      "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
-      "/images/Hotel Reliance New Pic/FamilyRoom2.jpg",
-      "/images/Hotel Reliance New Pic/FamliyRoom3.jpg",
-      "/images/Hotel Reliance New Pic/Washroom1.jpg",
-      "/images/Hotel Reliance New Pic/Washroom2.jpg",
-    ],
-    description: "Spacious and comfortable multi-bed stay option for families with modern amenities and extra space.",
-    longDescription: "Crafted specifically for families and groups, our Family Room provides comfortable multi-bed accommodation, dining space, modern entertainment, children's welcome packs, and generous storage for effortless extended stays.",
-    maxGuests: "4 Guests",
-    occupancy: 4,
-    bedding: "2 King Beds",
-    bedType: "2 King Beds",
-    roomArea: "550 sq. ft.",
-    size: "550 sq. ft.",
-    view: "Garden & City View",
-    amenitiesCount: 6,
-    amenities: [
-      "2 King Size Beds",
-      "High-Speed Wi-Fi",
-      "Air Conditioning",
-      "2 Smart TVs",
-      "Sofa Seating",
-      "Dining Space",
-    ],
-    moreAmenitiesCount: 0,
-  },
-];
-
-const CANONICAL_ORDER = ["single", "double", "family", "deluxe", "executive", "premium"];
+const CANONICAL_ORDER = ["deluxe-king", "deluxe-twin", "deluxe-triple", "king", "twin", "triple", "single", "double", "family", "deluxe", "executive", "premium"];
 
 function sortCategories(categories: any[]) {
   return [...categories].sort((a, b) => {
@@ -122,14 +18,60 @@ function sortCategories(categories: any[]) {
 
 export async function GET() {
   try {
-    const res = await forwardToBackend("/admin/content/room_categories", { method: "GET" });
-    const categories = res.data?.content?.categories;
-    if (Array.isArray(categories) && categories.length > 0) {
-      return NextResponse.json({ success: true, data: sortCategories(categories) });
+    const [roomsRes, pricingRes] = await Promise.all([
+      forwardToBackend("/rooms", { method: "GET" }).catch(() => null),
+      forwardToBackend("/admin/pricing", { method: "GET" }).catch(() => null),
+    ]);
+
+    const liveRooms = roomsRes?.data?.data;
+    const livePrices = pricingRes?.data?.prices || {};
+
+    if (Array.isArray(liveRooms) && liveRooms.length > 0) {
+      const mapped = liveRooms.map((r: any) => {
+        const slug = r.slug || r.id;
+        const price = Number(livePrices[slug]?.base) || Number(r.pricePerNight) || 0;
+        const images = Array.isArray(r.images) && r.images.length > 0 ? r.images : [];
+        return {
+          id: r.id,
+          slug,
+          name: r.name,
+          badge: r.category || "DELUXE",
+          price,
+          pricePerNight: price,
+          image: images[0] || "",
+          images,
+          description: r.shortDesc || r.description || "",
+          longDescription: r.description || r.shortDesc || "",
+          maxGuests: `${r.capacityAdults || 2} Adults`,
+          occupancy: r.capacityAdults || 2,
+          bedding: r.bedType || "King Bed",
+          bedType: r.bedType || "King Bed",
+          roomArea: r.roomSizeSqFt ? `${r.roomSizeSqFt} sq. ft.` : "300 sq. ft.",
+          size: r.roomSizeSqFt ? `${r.roomSizeSqFt} sq. ft.` : "300 sq. ft.",
+          view: "City View",
+          amenitiesCount: Array.isArray(r.amenities) ? r.amenities.length : 0,
+          amenities: Array.isArray(r.amenities) ? r.amenities : [],
+          moreAmenitiesCount: Math.max(0, (r.amenities?.length || 0) - 6),
+        };
+      });
+      return NextResponse.json(
+        { success: true, data: sortCategories(mapped) },
+        { headers: { "Cache-Control": "no-store, max-age=0" } }
+      );
     }
-    return NextResponse.json({ success: true, data: officialCategories });
+
+    const cmsRes = await forwardToBackend("/admin/content/room_categories", { method: "GET" });
+    const categories = cmsRes.data?.content?.categories;
+    if (Array.isArray(categories) && categories.length > 0) {
+      return NextResponse.json(
+        { success: true, data: sortCategories(categories) },
+        { headers: { "Cache-Control": "no-store, max-age=0" } }
+      );
+    }
+
+    return NextResponse.json({ success: false, data: [], error: "No rooms returned from backend" }, { status: 503 });
   } catch (err: any) {
-    return NextResponse.json({ success: true, data: officialCategories });
+    return NextResponse.json({ success: false, data: [], error: err.message || "Failed to fetch rooms" }, { status: 503 });
   }
 }
 
@@ -139,8 +81,8 @@ export async function POST(request: Request) {
     const currentRes = await forwardToBackend("/admin/content/room_categories", { method: "GET" });
     let existing: any[] = currentRes.data?.content?.categories || [];
 
-    if (!Array.isArray(existing) || existing.length === 0) {
-      existing = [...officialCategories];
+    if (!Array.isArray(existing)) {
+      existing = [];
     }
 
     if (body.categories && Array.isArray(body.categories)) {
@@ -221,8 +163,8 @@ export async function DELETE(request: Request) {
     const currentRes = await forwardToBackend("/admin/content/room_categories", { method: "GET" });
     let existing: any[] = currentRes.data?.content?.categories || [];
 
-    if (!Array.isArray(existing) || existing.length === 0) {
-      existing = [...officialCategories];
+    if (!Array.isArray(existing)) {
+      existing = [];
     }
 
     existing = existing.filter((c) => c.id !== id && c.slug !== id);

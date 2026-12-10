@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     description: "A premier hospitality destination in Bokaro Steel City, blending traditional Indian warmth with modern corporate comfort.",
     url: "https://www.hotelreliance.com/about",
     type: "website",
-    images: [{ url: "/images/gallery/hotel-ext.jpg", width: 1200, height: 800, alt: "Hotel Reliance Bokaro Facade" }],
+    images: [{ url: "/images/Hotel Reliance New Pic/HotelReliance1.jpg", width: 1200, height: 800, alt: "Hotel Reliance Bokaro Facade" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "About Hotel Reliance | Luxury Hospitality in Bokaro Steel City",
     description: "Discover our heritage, hospitality standards, and team.",
-    images: ["/images/gallery/hotel-ext.jpg"],
+    images: ["/images/Hotel Reliance New Pic/HotelReliance1.jpg"],
   },
 };
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
         title="About Hotel"
         titleAccent="Reliance."
         subtitle="A premier hospitality destination in Bokaro Steel City, blending traditional Indian warmth with refined corporate comfort."
-        image="/images/hotel/image copy 2.png"
+        image="/images/Hotel Reliance New Pic/HotelReliance2.jpg"
         imageAlt="About Hotel Reliance Bokaro"
         imagePosition="center 20%"
         imageClassName="scale-105 translate-y-2 sm:translate-y-3"
@@ -88,7 +88,7 @@ export default function AboutPage() {
             <div className="relative">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:rounded-3xl shadow-[0_30px_80px_rgba(17,30,49,0.12)]">
                 <Image
-                  src="/images/gallery/hotel-ext.jpg"
+                  src="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
                   alt="Hotel Reliance Facade"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

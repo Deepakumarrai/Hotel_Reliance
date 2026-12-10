@@ -12,69 +12,45 @@ export interface RoomPriceRules {
 
 export type PricingMap = Record<string, RoomPriceRules>;
 
-export const DEFAULT_PRICING: PricingMap = {
-  deluxe: { base: 2499, weekend: 2799, peak: 3199, extraAdult: 600, extraBed: 800 },
-  executive: { base: 3499, weekend: 3899, peak: 4299, extraAdult: 800, extraBed: 1000 },
-  premium: { base: 4999, weekend: 5499, peak: 6199, extraAdult: 1000, extraBed: 1200 },
-  family: { base: 5999, weekend: 6599, peak: 7499, extraAdult: 1000, extraBed: 1200 },
-  single: { base: 2499, weekend: 2799, peak: 3199, extraAdult: 600, extraBed: 800 },
-  double: { base: 3499, weekend: 3899, peak: 4299, extraAdult: 800, extraBed: 1000 },
-  triple: { base: 4999, weekend: 5499, peak: 6199, extraAdult: 1000, extraBed: 1200 },
-};
+const PRICING_STORAGE_KEY = "hr_room_pricing_v2";
+
+export const DEFAULT_PRICING: PricingMap = {};
 
 /**
- * Finds room pricing rules for a given room slug, intelligently resolving
- * exact slug matches, stripped slugs, and cross-reference fallbacks.
+ * Finds room pricing rules for a given room slug from backend-fetched pricing map.
  */
 export function findRulesForSlug(prices: PricingMap, slug: string): RoomPriceRules | null {
-  if (!slug) return null;
-  const targetMap = prices && typeof prices === "object" && Object.keys(prices).length > 0 ? prices : DEFAULT_PRICING;
+  if (!slug || !prices || typeof prices !== "object" || Object.keys(prices).length === 0) return null;
 
   const s = slug.toLowerCase().trim();
   const stripped = s.replace(/-room$/, "").replace(/-suite$/, "");
   const withRoom = stripped + "-room";
 
-  if (targetMap[s]?.base) return targetMap[s];
-  if (targetMap[stripped]?.base) return targetMap[stripped];
-  if (targetMap[withRoom]?.base) return targetMap[withRoom];
+  if (prices[s]?.base) return prices[s];
+  if (prices[stripped]?.base) return prices[stripped];
+  if (prices[withRoom]?.base) return prices[withRoom];
 
-  // Cross-reference fallbacks between legacy catalog slugs & database room slugs
-  if ((s === "single" || s === "single-room") && targetMap["deluxe"]?.base) return targetMap["deluxe"];
-  if ((s === "double" || s === "double-room") && targetMap["executive"]?.base) return targetMap["executive"];
-  if ((s === "triple" || s === "triple-room") && (targetMap["premium"]?.base || targetMap["family"]?.base)) {
-    return targetMap["premium"] || targetMap["family"];
+  // Cross-reference fallbacks between legacy catalog slugs & current Deluxe room slugs
+  if ((s === "single" || s === "single-room" || s === "deluxe" || s === "deluxe-room" || s === "king") && prices["deluxe-king"]?.base) {
+    return prices["deluxe-king"];
   }
-  if (s === "deluxe" && (targetMap["single"]?.base || targetMap["single-room"]?.base)) {
-    return targetMap["single"] || targetMap["single-room"];
+  if ((s === "double" || s === "double-room" || s === "executive" || s === "executive-room" || s === "twin") && prices["deluxe-twin"]?.base) {
+    return prices["deluxe-twin"];
   }
-  if (s === "executive" && (targetMap["double"]?.base || targetMap["double-room"]?.base)) {
-    return targetMap["double"] || targetMap["double-room"];
-  }
-  if ((s === "premium" || s === "family") && (targetMap["triple"]?.base || targetMap["triple-room"]?.base)) {
-    return targetMap["triple"] || targetMap["triple-room"];
-  }
-
-  // Check DEFAULT_PRICING if targetMap was a custom object that missed this slug
-  if (targetMap !== DEFAULT_PRICING) {
-    return findRulesForSlug(DEFAULT_PRICING, slug);
-  }
-
-  // Fallback to first available pricing rule if any exist
-  const keys = Object.keys(targetMap);
-  if (keys.length > 0 && targetMap[keys[0]]?.base) {
-    return targetMap[keys[0]];
+  if ((s === "triple" || s === "triple-room" || s === "family" || s === "family-suite" || s === "premium") && prices["deluxe-triple"]?.base) {
+    return prices["deluxe-triple"];
   }
 
   return null;
 }
 
 /**
- * Standalone helper — reads cached pricing from localStorage or DEFAULT_PRICING.
+ * Standalone helper — reads cached backend pricing from localStorage or uses backend room fallbackPrice.
  */
 export function getRoomPrice(slug: string, fallbackPrice?: number | null): number {
   if (typeof window !== "undefined") {
     try {
-      const cached = localStorage.getItem("hr_room_pricing");
+      const cached = localStorage.getItem(PRICING_STORAGE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached);
         if (parsed && typeof parsed === "object") {
@@ -84,8 +60,6 @@ export function getRoomPrice(slug: string, fallbackPrice?: number | null): numbe
       }
     } catch {}
   }
-  const defaultRules = findRulesForSlug(DEFAULT_PRICING, slug);
-  if (defaultRules && Number(defaultRules.base) > 0) return Number(defaultRules.base);
   if (typeof fallbackPrice === "number" && fallbackPrice > 0) return fallbackPrice;
   return 0;
 }
@@ -112,20 +86,23 @@ const RoomPricingContext = createContext<{
     totalAmount: number;
   };
 }>({
-  prices: DEFAULT_PRICING,
+  prices: {},
   loading: true,
   getRoomPrice: (slug, fallback) => getRoomPrice(slug, fallback),
-  getRoomRules: (slug, fallback) => findRulesForSlug(DEFAULT_PRICING, slug) || { base: 2499, weekend: 2799, peak: 3199, extraAdult: 600, extraBed: 800 },
-  calculateStayTotal: (slug) => {
-    const rules = findRulesForSlug(DEFAULT_PRICING, slug) || DEFAULT_PRICING.single;
+  getRoomRules: (slug, fallback) => {
+    const base = typeof fallback === "number" && fallback > 0 ? fallback : 0;
+    return { base, weekend: base, peak: base, extraAdult: 800, extraBed: 1000 };
+  },
+  calculateStayTotal: (slug, _ci, _co, _a, _c, fallback) => {
+    const base = typeof fallback === "number" && fallback > 0 ? fallback : 0;
     return {
       nights: 1,
-      nightlyPrice: rules.base,
-      baseAmount: rules.base,
-      taxAmount: 0,
-      taxRate: 0,
+      nightlyPrice: base,
+      baseAmount: base,
+      taxAmount: Math.round(base * 0.12 * 100) / 100,
+      taxRate: 0.12,
       extraGuestAmount: 0,
-      totalAmount: rules.base,
+      totalAmount: Math.round(base * 1.12 * 100) / 100,
     };
   },
 });
@@ -134,16 +111,16 @@ export function RoomPricingProvider({ children }: { children: React.ReactNode })
   const [prices, setPrices] = useState<PricingMap>(() => {
     if (typeof window !== "undefined") {
       try {
-        const saved = localStorage.getItem("hr_room_pricing");
+        const saved = localStorage.getItem(PRICING_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
-            return { ...DEFAULT_PRICING, ...parsed };
+            return parsed;
           }
         }
       } catch {}
     }
-    return DEFAULT_PRICING;
+    return {};
   });
   const [loading, setLoading] = useState(true);
 
@@ -153,11 +130,10 @@ export function RoomPricingProvider({ children }: { children: React.ReactNode })
       if (res.ok) {
         const data = await res.json();
         if (data?.success && data.prices && typeof data.prices === "object" && Object.keys(data.prices).length > 0) {
-          const merged = { ...DEFAULT_PRICING, ...data.prices };
-          setPrices(merged);
+          setPrices(data.prices);
           try {
             if (typeof window !== "undefined") {
-              localStorage.setItem("hr_room_pricing", JSON.stringify(merged));
+              localStorage.setItem(PRICING_STORAGE_KEY, JSON.stringify(data.prices));
             }
           } catch {}
         }
@@ -174,11 +150,11 @@ export function RoomPricingProvider({ children }: { children: React.ReactNode })
 
     const handleUpdate = () => {
       try {
-        const cached = localStorage.getItem("hr_room_pricing");
+        const cached = localStorage.getItem(PRICING_STORAGE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && Object.keys(parsed).length > 0) {
-            setPrices((prev) => ({ ...prev, ...parsed }));
+            setPrices(parsed);
           }
         }
       } catch {}

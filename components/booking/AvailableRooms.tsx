@@ -229,7 +229,7 @@ export function AvailableRooms({
                 {/* Image Section */}
                 <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-stone-900">
                   <Image
-                    src={room.images?.[0] || "/images/rooms/deluxe/main.jpg"}
+                    src={room.images?.[0] || "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"}
                     alt={room.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 40vw"

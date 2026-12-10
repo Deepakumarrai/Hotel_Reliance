@@ -8,7 +8,7 @@ const defaultVenues = [
     description: "Our premium air-conditioned indoor banquet hall offers an elegant layout suitable for wedding ceremonies, ring exchanges, birthday celebrations, and corporate dinners.",
     capacity: "Up to 350 Guests",
     size: "4,200 sq. ft.",
-    image: "/images/banquet/hall-main.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance2.jpg",
     amenities: [
       "AC Climate Control",
       "Integrated Audio-Visual Setup",
@@ -23,7 +23,7 @@ const defaultVenues = [
     description: "Configured for professional business conventions. Features high-speed connectivity, boards, and digital projection facilities for boardroom discussions.",
     capacity: "Up to 30 Guests",
     size: "800 sq. ft.",
-    image: "/images/gallery/hotel-lobby.jpg",
+    image: "/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg",
     amenities: [
       "Digital Projection & LED Screens",
       "High-Speed Wi-Fi",
@@ -38,7 +38,7 @@ const defaultVenues = [
     description: "An expansive open-air manicured garden lawn designed for massive social gatherings, reception parties, exhibitions, and late-evening dinner gatherings under the stars.",
     capacity: "Up to 600 Guests",
     size: "12,000 sq. ft.",
-    image: "/images/banquet/lawn-main.jpg",
+    image: "/images/Hotel Reliance New Pic/HotelReliance1.jpg",
     amenities: [
       "Beautiful Green Landscaping",
       "Custom Grand Stage Setups",

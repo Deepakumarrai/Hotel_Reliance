@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero/hero-bg.jpg",
+        url: "/images/Hotel Reliance New Pic/HotelReliance1.jpg",
         width: 1200,
         height: 630,
         alt: "Hotel Reliance - Luxury Hospitality in Bokaro Steel City",
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     title: "Hotel Reliance | Luxury Hotel & Banquets in Bokaro Steel City",
     description:
       "Boutique luxury lodging, Kwality multi-cuisine dining, and celebration banquets in Bokaro Steel City, Jharkhand.",
-    images: ["/images/hero/hero-bg.jpg"],
+    images: ["/images/Hotel Reliance New Pic/HotelReliance1.jpg"],
     creator: "@hotelreliance",
   },
   robots: {
@@ -156,9 +156,9 @@ export default function RootLayout({
       { "@type": "LocationFeatureSpecification", name: "100% Power Backup", value: true },
     ],
     photo: [
-      "https://www.hotelreliance.com/images/gallery/hotel-ext.jpg",
-      "https://www.hotelreliance.com/images/gallery/hotel-lobby.jpg",
-      "https://www.hotelreliance.com/images/restaurant/image.png",
+      "https://www.hotelreliance.com/images/Hotel Reliance New Pic/HotelReliance1.jpg",
+      "https://www.hotelreliance.com/images/Hotel Reliance New Pic/HotelReliance2.jpg",
+      "https://www.hotelreliance.com/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg",
     ],
   };
 

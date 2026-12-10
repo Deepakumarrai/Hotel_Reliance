@@ -109,16 +109,16 @@ async function main() {
   const roomCategories = [
     {
       id: "deluxe-room",
-      slug: "deluxe",
-      name: "Single Occupancy",
+      slug: "deluxe-king",
+      name: "Deluxe Room — King Size",
       category: RoomCategory.DELUXE,
-      tagline: "Modern Comfort for Discerning Travelers",
-      shortDesc: "Elegant comfort tailored for solo travelers and business guests with modern amenities in Bokaro.",
-      description: "Our Single Occupancy rooms offer a perfect blend of space, comfort, and luxury. Designed with modern aesthetics, these rooms feature premium bedding, a workstation, high-speed Wi-Fi, and a well-appointed bathroom.",
-      pricePerNight: 2499.00,
-      capacityAdults: 1,
+      tagline: "Deluxe Comfort with King Size Bed",
+      shortDesc: "Spacious Deluxe Room featuring a plush King Size bed, executive workstation, modern ensuite washroom, and 24/7 room service.",
+      description: "Our Deluxe Room — King Size offers a perfect blend of space, comfort, and elegance. Designed with warm wood accents, it features a plush King Size bed, lounge seating, high-speed Wi-Fi, air conditioning, and a modern ensuite washroom.",
+      pricePerNight: 2800.00,
+      capacityAdults: 2,
       capacityKids: 1,
-      bedType: "King / Queen Bed",
+      bedType: "King Size Bed",
       roomSizeSqFt: 280,
       images: [
         "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg",
@@ -128,7 +128,7 @@ async function main() {
         "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
-        "King / Queen Bed",
+        "King Size Bed",
         "High-Speed Wi-Fi",
         "Air Conditioning",
         "Flat Screen TV",
@@ -143,17 +143,17 @@ async function main() {
     },
     {
       id: "executive-room",
-      slug: "executive",
-      name: "Double Occupancy",
-      category: RoomCategory.EXECUTIVE,
-      tagline: "Refined Workspace & Relaxed Luxury",
-      shortDesc: "Spacious layout with enhanced services and executive desk for couples and premium business guests.",
-      description: "The Double Occupancy room is meticulously designed for couples and business executives who demand extra comfort and utility. Featuring a dedicated seating area, a large executive desk, premier toiletries, and high-speed connectivity.",
-      pricePerNight: 3499.00,
+      slug: "deluxe-twin",
+      name: "Deluxe Room — Twin Bed",
+      category: RoomCategory.DELUXE,
+      tagline: "Deluxe Comfort with Twin Beds",
+      shortDesc: "Well-appointed Deluxe Room with two comfortable twin beds, lounge seating, modern ensuite washroom, and high-speed Wi-Fi.",
+      description: "Our Deluxe Room — Twin Bed is thoughtfully designed for corporate colleagues, friends, and travelers who prefer separate beds without compromising on comfort. Includes two plush twin beds, a seating lounge, smart TV, and a modern ensuite washroom.",
+      pricePerNight: 2800.00,
       capacityAdults: 2,
       capacityKids: 1,
-      bedType: "King Bed",
-      roomSizeSqFt: 350,
+      bedType: "Twin Beds (2 Single Beds)",
+      roomSizeSqFt: 320,
       images: [
         "/images/rooms/double/2.jpg",
         "/images/rooms/double/1.jpg",
@@ -161,32 +161,32 @@ async function main() {
         "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
-        "King Size Bed",
+        "2 Twin Beds",
         "High-Speed Wi-Fi",
         "Air Conditioning",
         "Smart LED TV",
-        "Executive Work Desk",
+        "Lounge Seating",
         "Tea/Coffee Maker",
         "Mini Fridge",
         "Luxury Toiletries",
         "24/7 Room Service",
-        "Complimentary Breakfast"
+        "Modern Washroom"
       ],
       totalInventory: 18
     },
     {
       id: "family-suite",
-      slug: "family",
-      name: "Family Room",
-      category: RoomCategory.FAMILY,
-      tagline: "Spacious Sanctuary for Families & Groups",
-      shortDesc: "Interconnected bedrooms, dining space, and kid-friendly amenities designed for families visiting Bokaro.",
-      description: "Crafted specifically for families and groups, our Family Room provides comfortable multi-bed accommodation, dining space, modern entertainment, children's welcome packs, and generous storage for effortless extended stays.",
-      pricePerNight: 4999.00,
-      capacityAdults: 4,
-      capacityKids: 2,
-      bedType: "2 King Beds",
-      roomSizeSqFt: 550,
+      slug: "deluxe-triple",
+      name: "Deluxe Room — Triple Bed",
+      category: RoomCategory.DELUXE,
+      tagline: "Spacious Deluxe Room with Triple Bed Setup",
+      shortDesc: "Generously sized Deluxe Room with triple bed accommodation, seating lounge, and modern ensuite washroom.",
+      description: "Crafted for families and small groups, our Deluxe Room — Triple Bed features a comfortable triple-bed layout (King bed + Single bed), dedicated lounge chairs, tea/coffee station, smart TV, and a modern ensuite washroom.",
+      pricePerNight: 3360.00,
+      capacityAdults: 3,
+      capacityKids: 1,
+      bedType: "Triple Bed (1 King + 1 Single)",
+      roomSizeSqFt: 420,
       images: [
         "/images/Hotel Reliance New Pic/FamilyRoom1.jpg",
         "/images/Hotel Reliance New Pic/FamilyRoom2.jpg",
@@ -195,14 +195,14 @@ async function main() {
         "/images/Hotel Reliance New Pic/Washroom2.jpg"
       ],
       amenities: [
-        "Two King Master Bedrooms",
-        "Dining Table & Lounge",
-        "Two Ensuite Bathrooms",
-        "Microwave & Refrigerator",
+        "Triple Bed Setup",
+        "Lounge Seating",
+        "Modern Washroom",
+        "Tea/Coffee Maker",
         "High-Speed Wi-Fi",
-        "Two Smart LED TVs",
-        "Kids Activity Kits",
-        "24/7 Butler Support"
+        "Smart LED TV",
+        "Air Conditioning",
+        "24/7 Room Service"
       ],
       totalInventory: 12
     }
@@ -420,10 +420,9 @@ async function main() {
   // 7. SEED ROOM PRICING & SEASONAL RULES
   // ==========================================
   const pricingData = [
-    { roomSlug: "deluxe", base: 2499.00, weekend: 2799.00, peak: 3199.00, extraAdult: 600.00, extraBed: 800.00 },
-    { roomSlug: "executive", base: 3499.00, weekend: 3899.00, peak: 4299.00, extraAdult: 800.00, extraBed: 1000.00 },
-    { roomSlug: "premium", base: 4999.00, weekend: 5499.00, peak: 6199.00, extraAdult: 1000.00, extraBed: 1200.00 },
-    { roomSlug: "family", base: 5999.00, weekend: 6599.00, peak: 7499.00, extraAdult: 1000.00, extraBed: 1200.00 }
+    { roomSlug: "deluxe-king", base: 2800.00, weekend: 2800.00, peak: 2800.00, extraAdult: 800.00, extraBed: 1000.00 },
+    { roomSlug: "deluxe-twin", base: 2800.00, weekend: 2800.00, peak: 2800.00, extraAdult: 800.00, extraBed: 1000.00 },
+    { roomSlug: "deluxe-triple", base: 3360.00, weekend: 3360.00, peak: 3360.00, extraAdult: 800.00, extraBed: 1000.00 }
   ];
 
   for (const p of pricingData) {

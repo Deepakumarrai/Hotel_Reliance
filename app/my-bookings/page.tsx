@@ -352,7 +352,7 @@ function MyBookingsContent() {
                 {/* Room Thumbnail */}
                 <div className="md:col-span-4 relative min-h-[200px] md:min-h-full">
                   <Image
-                    src={booking.room?.images?.[0] || booking.roomImage || "/images/rooms/deluxe/main.jpg"}
+                    src={booking.room?.images?.[0] || booking.roomImage || "/images/Hotel Reliance New Pic/SingleOccupancy1.jpg"}
                     alt={booking.room?.name || booking.roomName || "Reserved Suite"}
                     fill
                     className="object-cover"

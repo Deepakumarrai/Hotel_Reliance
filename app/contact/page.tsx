@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     description: "Find address, phone numbers, Google Maps directions, and message enquiry form for Hotel Reliance.",
     url: "https://www.hotelreliance.com/contact",
     type: "website",
-    images: [{ url: "/images/gallery/hotel-ext.jpg", width: 1200, height: 800, alt: "Hotel Reliance Bokaro Contact" }],
+    images: [{ url: "/images/Hotel Reliance New Pic/HotelReliance1.jpg", width: 1200, height: 800, alt: "Hotel Reliance Bokaro Contact" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Hotel Reliance | Bokaro Steel City",
     description: "Reach our 24/7 reception desk and reservations team in Bokaro.",
-    images: ["/images/gallery/hotel-ext.jpg"],
+    images: ["/images/Hotel Reliance New Pic/HotelReliance1.jpg"],
   },
 };
 
@@ -59,7 +59,7 @@ export default function ContactPage() {
         title="Contact"
         titleAccent="Us."
         subtitle="Reach our 24/7 reception desk for room availability, corporate bookings, or venue rentals — we're always here to help."
-        image="/images/gallery/hotel-ext.jpg"
+        image="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
         imageAlt="Hotel Reliance Bokaro Contact & Reception"
         height="md"
       />

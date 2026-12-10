@@ -41,13 +41,13 @@ export function HotelIntroduction() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            <div className="relative aspect-[3/4] max-h-[640px] overflow-hidden rounded-3xl shadow-[0_30px_80px_rgba(17,30,49,0.15)]">
+            <div className="relative aspect-[4/3] max-h-[640px] overflow-hidden rounded-3xl shadow-[0_30px_80px_rgba(17,30,49,0.15)]">
               <Image
-                src="/images/hotel/image.png"
+                src="/images/Hotel Reliance New Pic/HotelReliance1.jpg"
                 alt="Hotel Reliance Bokaro Building"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain w-full h-full"
+                className="object-cover w-full h-full"
                 priority
               />
             </div>

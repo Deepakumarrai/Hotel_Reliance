@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     description: "A symphony of rich North Indian flavours, live tandoori specialties, and genuine hospitality in Bokaro Steel City.",
     url: "https://www.hotelreliance.com/restaurant",
     type: "website",
-    images: [{ url: "/images/restaurant/image.png", width: 1200, height: 800, alt: "Kwality Restaurant Palace Dining Hall" }],
+    images: [{ url: "/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg", width: 1200, height: 800, alt: "Kwality Restaurant Palace Dining Hall" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kwality Restaurant & Fine Dining | Hotel Reliance Bokaro",
     description: "Authentic North Indian & Multi-Cuisine dining in Bokaro Steel City.",
-    images: ["/images/restaurant/image.png"],
+    images: ["/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg"],
   },
 };
 
@@ -112,7 +112,7 @@ export default function RestaurantPage() {
         title="Kwality Restaurant"
         titleAccent="& Fine Dining."
         subtitle="Step into a symphony of rich North Indian flavours, authentic tandoori delights, oriental specialties, and genuine hospitality."
-        image="/images/restaurant/image.png"
+        image="/images/Hotel Reliance New Pic/KwalityRestauarnt.jpg"
         imageAlt="Kwality Restaurant Palace Dining Hall"
       />
 

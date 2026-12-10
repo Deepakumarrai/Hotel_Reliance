@@ -111,7 +111,7 @@ export function VRViewerPlaceholder({ roomName }: VRViewerPlaceholderProps) {
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
-            style={{ backgroundImage: "url('/images/rooms/executive/main.jpg')" }}
+            style={{ backgroundImage: "url('/images/Hotel Reliance New Pic/SingleOccupancy1.jpg')" }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 p-4 text-center">
@@ -155,7 +155,7 @@ export function VRViewerPlaceholder({ roomName }: VRViewerPlaceholderProps) {
             <div
               className="absolute inset-y-0 w-[300%] h-full bg-cover transition-all"
               style={{
-                backgroundImage: "url('/images/rooms/executive/main.jpg')",
+                backgroundImage: "url('/images/Hotel Reliance New Pic/SingleOccupancy1.jpg')",
                 backgroundPositionX: `${bgPos}%`,
                 backgroundSize: "cover",
                 backgroundRepeat: "repeat-x",
